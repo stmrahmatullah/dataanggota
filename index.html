@@ -315,7 +315,7 @@ td[data-l="Nama"]>div{text-align:left;font-size:16px}
           <input type="file" id="fileImp" class="hide" accept=".xlsx,.xls,.csv">
         </div>
         <div class="card hasil hide" id="hasil"></div>
-        <input class="cari" id="cari" placeholder="Cari nama, no, NIK, HP, alamat, atau nama tanggungan" autocomplete="off">
+        <input class="cari" id="cari" placeholder="Cari nama, no, NIK, alamat, atau nama tanggungan" autocomplete="off">
         <div id="dl"></div>
       </div>
       <div id="tab-akun" class="hide">
@@ -528,7 +528,7 @@ function cariQ(v){
 }
 function jerami(a){
   if(a._j)return a._j; // disimpan agar tidak dihitung ulang tiap ketik
-  var p=[a.noAnggota,a.nama,a.panggilan,a.nik,a.hp,a.alamat,a.status];
+  var p=[a.noAnggota,a.nama,a.panggilan,a.nik,a.alamat,a.status];
   (a.tanggungan||[]).forEach(function(t){p.push(t.nama,t.hubungan,t.status)});
   var teks=kecil(p.join(' '));
   a._j={spasi:' '+teks.replace(/[^a-z0-9]+/g,' ')+' ',pad:teks.replace(/[^a-z0-9]+/g,'')};
