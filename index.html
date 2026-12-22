@@ -292,7 +292,7 @@ td[data-l="Nama"]>div{text-align:left;font-size:16px}
             <div><label for="panggilan">Nama Panggilan</label><input id="panggilan"></div>
             <div><label for="nik">NIK</label><input id="nik" inputmode="numeric"></div>
             <div><label for="hp">No HP</label><input id="hp" inputmode="tel"></div>
-            <div><label for="alamat">Alamat</label><input id="alamat"></div>
+            <div><label for="alamat">Alamat *</label><input id="alamat" required></div>
             <div><label for="status">Status</label><select id="status"><option value="Hidup">Hidup</option><option value="Meninggal">Meninggal</option></select></div>
           </div>
         </div>
@@ -491,6 +491,7 @@ function simpan(){
   $('serr').textContent='';
   var no=$('noanggota').value.trim();
   if(!no){$('serr').textContent='No Anggota wajib diisi.';return}
+  if(!$('alamat').value.trim()){$('serr').textContent='Alamat wajib diisi.';$('alamat').focus();return}
   var t=[].map.call(document.querySelectorAll('#tlist .trow'),function(r){
     return {nama:r.querySelector('.tn').value,hubungan:r.querySelector('.th').value,tglLahir:r.querySelector('.tl').value,status:r.querySelector('.ts').value};
   }).filter(function(x){return x.nama.trim()});
